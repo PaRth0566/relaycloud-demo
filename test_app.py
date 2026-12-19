@@ -7,6 +7,9 @@ import app
 
 
 class AppTests(unittest.TestCase):
+    def test_always_fails(self):
+        self.fail("This branch shows that a failing test stops a release")
+
     def test_health(self):
         self.assertEqual(app.respond("/health")[0], 200)
 
