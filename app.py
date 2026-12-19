@@ -43,7 +43,7 @@ def respond(path):
         print("database error:", type(error).__name__, flush=True)
         return 503, "application/json", json.dumps({"error": "database unavailable"})
     facts = {"platform": platform(), "revision": os.environ.get("RELEASE_SHA", "local")[:10],
-             "message": os.environ.get("MESSAGE", "Hello from RelayCloud"),
+             "message": os.environ.get("MESSAGE", "Hello from RelayCloud, version 2"),
              "database": "not used" if visits is None else "connected", "visits": visits}
     if path == "/api":
         return 200, "application/json", json.dumps(facts)
